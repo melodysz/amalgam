@@ -560,7 +560,7 @@ body.gauntlet #bot-tab, body.gauntlet #bot{display:none}
   </div>
   <img class="jaw down" src="assets/lowerjaw.png" alt="" fetchpriority="high">
   <div class="flash"></div>
-  <img class="doit" src="assets/oath-doit.jpg" alt="" fetchpriority="low"> <!-- easter egg: flashes for a split second inside the red strobe (Figma 484:3273) -->
+  <img class="doit" data-src="assets/oath-doit.jpg" alt=""> <!-- easter egg: flashes for a split second inside the red strobe (Figma 484:3273) -->
 </section>
 
 <!-- ======================= SHOP ======================= -->
@@ -2259,8 +2259,15 @@ updateCount();
 // are marked loading="lazy" and wait. Once the page has loaded, they all start downloading in the background
 // (the oath lasts long enough for them to finish), so the shop is ready when the visitor swears in.
 // The zine-ad strip stays lazy: it's hidden, so it only loads if it is ever shown again.
+// The oath's "do it" flash only shows at the very end of the oath, so it waits too, and goes first in the queue.
 addEventListener("load", () => {
-  shopImgsWait = false;
-  $$('img[loading="lazy"]').forEach(img => { if (!img.closest(".promo")) img.loading = "eager"; });
+  const shopImgs = () => {
+    if (!shopImgsWait) return; shopImgsWait = false;
+    $$('img[loading="lazy"]').forEach(img => { if (!img.closest(".promo")) img.loading = "eager"; });
+  };
+  const doit = $("#oath .doit");
+  if (!doit || doit.src) return shopImgs();
+  doit.onload = doit.onerror = shopImgs; doit.src = doit.dataset.src;
+  setTimeout(shopImgs, 20000); // on a very slow connection, don’t hold the shop back for long
 });
 </script>
