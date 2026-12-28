@@ -7,7 +7,7 @@ customer who checks out on the exhibition computer stays "in stock":
   GET  /api/inventory   list everyone saved so far (newest first)
 
 Files land in inventory/ next to this script (kept out of git). Only the
-warped products are saved: never the original photo, never the email.
+warped products are saved, never the original photo.
 
 Run:  python3 kiosk_server.py          then open http://localhost:8400
 """
