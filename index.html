@@ -550,7 +550,7 @@ body.gauntlet #bot-tab, body.gauntlet #bot{display:none}
 
 <!-- ======================= 01 · OATH ======================= -->
 <section id="oath" class="screen" aria-label="Customer oath">
-  <img class="jaw up" src="assets/upperjaw.png" alt="" fetchpriority="high">
+  <img class="jaw up" src="assets/upperjaw.webp" alt="" fetchpriority="high">
   <p class="intro"><b>V</b>alued customer entering these pages,<br>before you progress, we beseech you to<br>recite the oath below:</p>
   <div class="roll">
     <p>I, customer,<br>Do solemnly swear<br>To throw away all inhibitions<br>To trample every restriction<br>And embrace beloved addiction<br>For my home shopping experience<br>I will gladly and madly buy buy buy!<br>I will empty my funds, body, and soul<br>Without regard, regret, or remorse<br>Until every last drop is spent<br><span class="last">Every last drop.</span></p>
@@ -558,7 +558,7 @@ body.gauntlet #bot-tab, body.gauntlet #bot{display:none}
   <div class="swear">
     <button id="hold" type="button"><span class="fill"></span><span id="hold-label">PRESS &amp; HOLD TO SWEAR</span></button>
   </div>
-  <img class="jaw down" src="assets/lowerjaw.png" alt="" fetchpriority="high">
+  <img class="jaw down" src="assets/lowerjaw.webp" alt="" fetchpriority="high">
   <div class="flash"></div>
   <img class="doit" data-src="assets/oath-doit.jpg" alt=""> <!-- easter egg: flashes for a split second inside the red strobe (Figma 484:3273) -->
 </section>
@@ -584,7 +584,7 @@ body.gauntlet #bot-tab, body.gauntlet #bot{display:none}
       <img class="slide on" loading="lazy" src="assets/hero-1.jpg" alt="AMALGAM Shopping Network: plush toys piled into a blue-and-white porcelain teacup.">
       <img class="slide" loading="lazy" src="assets/hero-2.jpg" alt="You opened two gifts this morning. They were your eyes! Want more? Sets A to F of eyes for sale.">
       <img class="slide" loading="lazy" src="assets/hero-3.jpg" alt="Do you taste that? That sea breeze… Cocktail Partner cans on a beach. Fresh today! Rock-bottom prices!">
-      <img loading="lazy" class="hero-corner" src="assets/hero-corner.png" alt="It’s good and it’s real!">
+      <img loading="lazy" class="hero-corner" src="assets/hero-corner.webp" alt="It’s good and it’s real!">
     </section>
 
     <div class="deals" id="deals" aria-label="Arbitrary discounts"></div>
@@ -796,7 +796,7 @@ const ITEMS = [
    blurb:"It’s your good friend!", desc:"It’s your cute animal doll! Invite someone from the Otherworld to dwell in the doll. It will always be with you and protect you. Always. :)", warn:"Do not ask who moved in. They will tell you.", card:"#ffffff", letter:"P", tile:"tiles/goodfriend.jpg", ph:"#53b44c", pop:{src:"tiles/goodfriend-pop.webp", l:-3.36, t:6.72, w:104.48, clip:1}, tf:"25px/1.2 Smokum", r:0},
 ];
 
-// Fresh Cuts trays: art is exported from Figma (assets/cuts/trayN.png); t = how far the art pokes out above the tray.
+// Fresh Cuts trays: art is exported from Figma (assets/cuts/trayN.png, served as the lossless trayN.webp copy); t = how far the art pokes out above the tray.
 // Each tray (except the small child, which just sits there) is a product of its own, see CUT_ITEMS.
 const CUTS = [
   {id:"cut-teeth", name:"Teeth, Assorted", art:"tray1", t:-43.9, wt:"0.42", sell:"YESTERDAY", pr:"9,999,999",
@@ -815,7 +815,7 @@ const CUTS = [
   {id:"cut-armchair", name:"Child’s Armchair, Toothless", art:"tray8", t:-6.9, wt:"4.20", sell:"BEFORE IT STANDS UP", pr:"5,999,999",
    tag:"Sit. Stay.", desc:"A soft little armchair, just the right size for a small child. It has no teeth, so it can only hold on very gently.", warn:"Do not leave a child sitting in it overnight. It gets attached."},
 ];
-const CUT_ITEMS = CUTS.filter(c => c.id).map(c => ({id:c.id, name:c.name, price:+c.pr.replace(/,/g, ""), img:`cuts/${c.art}.png`,
+const CUT_ITEMS = CUTS.filter(c => c.id).map(c => ({id:c.id, name:c.name, price:+c.pr.replace(/,/g, ""), img:`cuts/${c.art}.webp`,
   tag:c.tag, blurb:c.tag, desc:c.desc, warn:c.warn, card:"#e6f6ff", isCut:true}));
 // stickers slapped across the tray grid (x, y, width in Figma px on the 1438×542 grid)
 const CUTS_STICKERS = [["cuts-sticker1", -16, -30.9, 132], ["cuts-sticker2", 991, 305.1, 180.3], ["cuts-sticker3", 265, 313.1, 128.7]];
@@ -1059,8 +1059,8 @@ function renderHome(){
 const pct = (v, of) => `calc(${v} / ${of} * 100%)`;
 $("#trays").innerHTML = CUTS.map(c => `
   <div class="tray${c.id ? "" : " still"}"${c.id ? ` role="button" tabindex="0" data-go="item" data-arg="${c.id}"` : ""} aria-label="${c.name}"${c.t ? ` style="--t:${c.t}"` : ""}>
-    <img class="art" loading="lazy" src="assets/cuts/${c.art}.png" alt="">
-    ${c.sticker ? `<img class="sticker" loading="lazy" src="assets/cuts/${c.sticker[0]}.png" alt="" style="left:${pct(c.sticker[1], 330)}; top:${pct(c.sticker[2], 247)}; width:${pct(c.sticker[3], 330)}">` : ""}
+    <img class="art" loading="lazy" src="assets/cuts/${c.art}.webp" alt="">
+    ${c.sticker ? `<img class="sticker" loading="lazy" src="assets/cuts/${c.sticker[0]}.webp" alt="" style="left:${pct(c.sticker[1], 330)}; top:${pct(c.sticker[2], 247)}; width:${pct(c.sticker[3], 330)}">` : ""}
     <div class="label">
       <div class="nm">${c.name}</div>
       <div class="rows">NET WT ${c.wt} KG<br>SELL BY: ${c.sell}</div>
